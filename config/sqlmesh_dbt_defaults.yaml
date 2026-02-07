@@ -1,0 +1,10 @@
+dbt:
+  infer_state_schema_name: true
+
+virtual_environment_mode: dev_only
+
+plan:
+  always_recreate_environment: true
+
+model_defaults:
+  start: "1 week ago"

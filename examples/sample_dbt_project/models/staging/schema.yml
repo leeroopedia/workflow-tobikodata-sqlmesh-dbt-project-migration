@@ -1,0 +1,37 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Raw data source
+    tables:
+      - name: orders
+        description: Raw orders data
+        columns:
+          - name: order_id
+            description: Primary key
+          - name: customer_id
+            description: Foreign key to customers
+          - name: order_date
+            description: Date the order was placed
+          - name: status
+            description: Order status
+          - name: amount_cents
+            description: Order amount in cents
+
+models:
+  - name: stg_orders
+    description: Staged orders with dollar amounts
+    columns:
+      - name: order_id
+        description: Primary key
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: Foreign key to customers
+      - name: order_date
+        description: Date the order was placed
+      - name: status
+        description: Order status
+      - name: amount_dollars
+        description: Order amount in dollars
